@@ -263,7 +263,7 @@ body.is-locked{overflow:hidden}
 .card-sec__photo b{display:block;font-size:18px;line-height:22px;font-weight:600}
 .card-sec__photo p{margin-top:10px;font-size:14px;line-height:17px}
 .card-sec__box{flex:1;border:1px solid var(--dark);padding:33px 38px 38px;display:flex;flex-direction:column}
-.card-sec__ico{width:40px;height:40px}
+.card-sec__ico{width:32px;height:34px}
 .card-sec__box b{margin-top:auto;font-size:18px;line-height:22px;font-weight:600}
 .card-sec__box p{margin-top:16px;font-size:14px;line-height:17px}
 
@@ -448,12 +448,12 @@ body.is-locked{overflow:hidden}
 .duties__card p+p{margin-top:19px}
 .duties__card p b{font-weight:600}
 .duties__card img{margin-top:auto;padding-top:30px;box-sizing:content-box;width:60px;height:auto}
-.duties__list{width:600px;margin-top:-10px}
+.duties__list{width:600px;margin-top:20px}
 .duties__list li{padding:21px 0 6px 6px;border-bottom:1px solid #c6c6c6}
 .duties__list li:first-child{padding-top:11px}
-.duties__list li b{display:flex;align-items:baseline;font-size:14px;line-height:17px;font-weight:600}
-.duties__list li i{font-style:normal;font-size:10px;line-height:12px;color:var(--yellow);margin-right:6px;font-weight:600}
-.duties__list li p{margin-top:6px;font-size:12px;line-height:15px}
+.duties__list li b{display:flex;align-items:baseline;font-size:16px;line-height:20px;font-weight:600}
+.duties__list li i{font-style:normal;font-size:11px;line-height:13px;color:var(--yellow);margin-right:6px;font-weight:600}
+.duties__list li p{margin-top:6px;font-size:14px;line-height:18px;color:#55585d}
 .duties__list li:not(:has(p)){padding-bottom:9px}
 
 /* ============ DRIVER PAGES: REQUIREMENTS ============ */
@@ -465,6 +465,11 @@ body.is-locked{overflow:hidden}
 .req__wish::after{content:"";position:absolute;right:0;top:0;bottom:0;width:114px;background:var(--yellow);clip-path:polygon(72px 0,100% 0,100% 100%,0 100%)}
 .req__wish b{display:block;font-size:16px;line-height:19px;font-weight:700;text-transform:uppercase}
 .req__wish p{position:relative;z-index:1;margin-top:7px;font-size:14px;line-height:17px}
+
+/* ============ MISC ============ */
+.req-star{font-style:normal;color:var(--yellow)}
+.mmenu{display:none}
+.gear__dots{display:none}
 
 /* ============ VIEWPORT FIT (блоки ≈ 1 экран) ============ */
 @media (min-width:1025px) and (max-height:1000px){
@@ -609,4 +614,321 @@ body.is-locked{overflow:hidden}
   .h1--xl{font-size:42px;line-height:44px}
   .dhero__lead br,.dhero__list br{display:none}
   .req--drv .req__col{border-right:1px solid var(--gray2)}
+}
+
+/* =====================================================================
+   MOBILE (по мобильному макету, 360px)
+   ===================================================================== */
+@media (max-width:767px){
+  :root{--header:64px}
+  body{font-size:14px}
+  .container{padding:0 20px}
+  .h1{font-size:40px;line-height:40px}
+  .h2{font-size:30px;line-height:30px;text-align:center}
+  .h1 .hl{padding-top:6px;background-size:100% calc(100% - 5px)}
+  .hl{padding-top:7px;background-size:100% calc(100% - 2px)}
+  .sec-sub{margin-top:24px;font-size:14px;line-height:17px}
+  .section{padding-top:56px!important;padding-bottom:0!important}
+
+  /* header */
+  .header{background:var(--bg);box-shadow:none!important}
+  .header__phone,.header__btn,.nav{display:none!important}
+  .burger{display:block;margin-left:auto;width:30px;height:30px;background:#fff;border-radius:4px}
+  .burger span,.burger::before,.burger::after{left:8px;right:8px;height:1.5px;background:var(--yellow)}
+  .burger span{top:14.25px}.burger::before{top:9px}.burger::after{top:19.5px}
+  .header.is-menu .burger::before{transform:translateY(5.25px) rotate(45deg)}
+  .header.is-menu .burger::after{transform:translateY(-5.25px) rotate(-45deg)}
+  .mmenu{display:block;position:fixed;left:0;right:0;top:var(--header);bottom:0;background:rgba(37,39,43,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .header.is-menu .mmenu{opacity:1;visibility:visible}
+  .mmenu__in{position:relative;overflow:hidden;width:calc(100% - 40px);max-width:400px;margin-left:0;background:var(--bg);padding:40px 25px 40px 25px;transform:translateX(-20px);transition:transform .25s}
+  .header.is-menu .mmenu__in{transform:none}
+  .mmenu__nav{position:relative;z-index:1;display:flex;flex-direction:column;gap:13px;font-size:14px;line-height:18px}
+  .mmenu__mark{position:absolute;right:-20px;top:30px;width:170px;height:180px}
+  .mmenu__phone{position:relative;display:block;margin-top:110px;font:400 24px/1 var(--bebas)}
+  .mmenu__row{display:flex;align-items:center;gap:20px;margin-top:16px}
+  .mmenu__btn{height:38px;padding:2px 20px 0;font-size:16px;white-space:nowrap}
+  .mmenu__soc{margin-top:0!important;gap:8px!important}
+  .mmenu__soc svg{width:38px;height:38px}
+  body.is-menu-open{overflow:hidden}
+
+  /* hero (страницы водителей) */
+  .dhero{padding:6px 0 0}
+  .dhero__in{gap:30px}
+  .dhero__text{width:100%}
+  .dhero .hero__tag{margin:0;font-size:11px;line-height:13px}
+  .h1--xl{font-size:40px;line-height:40px;margin-top:4px}
+  .dhero__sub{font-size:25px;line-height:25px;margin-top:4px}
+  .dhero__lead{margin-top:26px;font-size:14px;line-height:17px}
+  .dhero__lead br,.dhero__list br{display:none}
+  .dhero__lead p+p{margin-top:17px}
+  .dhero .btn-arrow--wide{order:1;margin-top:28px;height:auto;min-height:56px}
+  .dhero .btn-arrow--wide .btn-arrow__label{padding:6px 14px 4px;font-size:22px;line-height:24px;text-align:center}
+  .dhero .btn-arrow__icon{width:56px;flex:none}
+  .dhero__list{order:2;margin-top:12px}
+  .dhero__list li{padding:16px 0 15px 10px;font-size:12px;line-height:15px}
+  .dhero__list i{width:17px;font-size:10px;line-height:15px;padding-top:0}
+  .dhero__img{width:100%;height:auto;aspect-ratio:560/744}
+
+  /* обязанности */
+  .duties .h2{max-width:300px;margin:0 auto}
+  .duties__grid{margin-top:30px;gap:24px}
+  .duties__card{min-height:0;padding:28px 19px 26px}
+  .duties__card>b{font-size:24px;line-height:24px}
+  .duties__card p{margin-top:24px;font-size:14px;line-height:17px}
+  .duties__card p+p{margin-top:17px}
+  .duties__card img{padding-top:24px}
+  .duties__list{margin-top:0}
+  .duties__list li,.duties__list li:first-child{padding:14px 0 12px 9px}
+  .duties__list li b{display:block;font-size:12px;line-height:15px}
+  .duties__list li i{display:block;font-size:10px;line-height:12px;margin:0 0 4px}
+  .duties__list li p{margin-top:6px;font-size:12px;line-height:15px}
+
+  /* цены: по центру, без белой подложки, с эмблемой сзади */
+  .prices__in{gap:30px;position:relative}
+  .prices__left{padding-top:0;position:static}
+  .prices .h2 br{display:inline}
+  .prices__mark{display:block!important;left:50%;top:110px;width:260px;height:268px;transform:translateX(-50%)}
+  .prices__panel{position:relative;background:none;padding:0;margin:0;width:100%}
+  .prow{display:block;width:100%;padding:16px 0 15px;text-align:center;border-bottom:1px solid #c6c6c6}
+  .prow b{font-size:24px;line-height:24px}
+  .prow span{margin-top:8px;font-size:14px}
+  .prow a{display:inline-block;margin-top:8px}
+
+  /* требования */
+  .req__top{gap:30px}
+  .req__head{padding-top:0}
+  .req .h2,.req--drv .h2{text-align:center}
+  .req__cols,.req--drv .req__cols{display:flex;flex-direction:column;gap:24px;width:100%;height:auto;min-height:0;border:0}
+  .req__col,.req--drv .req__col{width:100%!important;flex:none;min-height:0!important;border:0!important;border-left:1px solid var(--dark)!important;padding:0 0 18px 10px}
+  .req__col i{font-size:10px;line-height:12px}
+  .req__col b{margin-top:6px;font-size:14px;line-height:17px}
+  .req__col b br{display:none}
+  .req__col p{margin-top:24px;font-size:12px;line-height:15px}
+  .req--drv .req__col p br{display:none}
+  .req__wish{width:100%;height:auto;margin-top:40px;padding:28px 70px 30px 16px}
+  .req__wish::after{width:80px;clip-path:polygon(40px 0,100% 0,100% 100%,0 100%)}
+  .req__wish b{font-size:16px}
+  .req__wish p{margin-top:18px;font-size:12px;line-height:15px}
+  .req__wish p br{display:none}
+
+  /* обучение */
+  .train .sec-sub br{display:none}
+  .train__grid{margin-top:30px;gap:12px;border:0}
+  .train__col,.train__col--yellow{min-height:200px;border:1px solid var(--gray2)!important;padding:28px 32px 32px}
+  .train__col--yellow{border-color:var(--yellow)!important}
+  .train__col b{font-size:16px;line-height:19px}
+  .train__ico{right:32px;top:28px;width:32px;height:32px}
+  .train__col:first-child .train__ico{width:40px}
+  .train__col p{font-size:12px;line-height:15px}
+
+  /* карта игрока */
+  .card-sec .sec-sub br{display:none}
+  .card-sec__grid{margin-top:30px;gap:12px}
+  .card-sec__photo{height:120px}
+  .card-sec__photo img{left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover}
+  .card-sec__photo div{left:14px;bottom:14px}
+  .card-sec__photo b{font-size:16px;line-height:19px}
+  .card-sec__photo p{margin-top:8px;font-size:12px;line-height:15px}
+  .card-sec__photo p br{display:none}
+  .card-sec__box{min-height:0;align-items:center;text-align:center;padding:24px 30px 26px}
+  .card-sec__box b{margin-top:16px;font-size:16px;line-height:19px}
+  .card-sec__box p{margin-top:8px;font-size:12px;line-height:15px}
+  .card-sec__box p br{display:none}
+
+  /* экипировка: большая фигура + слайдер */
+  .gear__in{gap:0}
+  .gear__left{width:100%;height:auto;background:none;padding:0}
+  .gear__sub{font-size:14px;line-height:17px}
+  .gear__sub br{display:none}
+  .gear__man{position:static;transform:none;display:block;width:100%;max-width:340px;margin:20px auto 0}
+  .gear__list{width:auto;flex-direction:row;gap:12px;margin:24px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gear__list::-webkit-scrollbar{display:none}
+  .gear__list li{flex:0 0 calc(100% - 20px);scroll-snap-align:center;height:auto;min-height:0;display:flex;flex-direction:column-reverse;align-items:center;text-align:center;padding:24px 20px 30px}
+  .gear__list li img{position:static!important;transform:none!important;width:auto!important;height:200px;max-width:100%;object-fit:contain;margin-bottom:20px}
+  .gear__list b{font-size:16px;line-height:19px}
+  .gear__list p{margin-top:8px;font-size:14px;line-height:17px}
+  .gear__list p br{display:none}
+  .gear__dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+  .gear__dots button{width:8px;height:8px;border-radius:50%;background:#c6c6c6;transition:background .2s,width .2s}
+  .gear__dots button.is-active{background:var(--yellow);width:22px;border-radius:4px}
+
+  /* бонусы */
+  .bonus__top{align-items:stretch;gap:0}
+  .bonus .h2 br{display:none}
+  .bonus__sub{width:auto;margin-top:24px;text-align:center;font-size:14px;line-height:17px}
+  .bonus__top .tabs{margin-top:28px;height:53px}
+  .tabs__btn{font-size:12px;line-height:15px}
+  .bonus__card{margin-top:24px;background:none;padding:0}
+  .bonus__img{height:315px}
+  .blist{margin-top:14px}
+  .blist li{padding:16px 0 14px}
+  .blist li b{display:block;font-size:14px;line-height:17px}
+  .blist li i{display:block;margin:0 0 8px;font-size:10px;line-height:12px}
+  .blist li p{margin-top:6px;font-size:12px;line-height:15px;color:#55585d}
+
+  /* шаги */
+  .steps__in{gap:0}
+  .steps__left{display:contents}
+  .steps .h2{order:0}
+  .steps__img{order:1;margin-top:30px;height:auto;aspect-ratio:332/262}
+  .steps__img img{position:static;width:100%;height:100%;object-fit:cover}
+  .tline{order:2;padding:0;margin-top:24px;gap:16px}
+  .tline::before,.tline li i::before{display:none}
+  .tline li,.tline li:nth-child(2){min-height:180px;padding:26px 20px 44px 20px;display:block}
+  .tline li::before{display:none}
+  .tline li i,.tline li.is-last i{display:block;position:absolute;left:auto;top:auto;right:20px;bottom:16px;margin:0;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;border:0;color:var(--yellow);font-size:16px;padding:0}
+  .tline li b{font-size:16px;line-height:19px}
+  .tline li p{margin-top:12px;font-size:12px;line-height:15px}
+  .tline li p br{display:none}
+  .steps .btn-arrow--wide{order:3;margin-top:20px}
+  .steps .btn-arrow--wide .btn-arrow__label{font-size:22px}
+
+  /* вопросы */
+  .faq__top{align-items:stretch;gap:24px}
+  .tabs--faq{height:53px}
+  .faq__card{margin-top:24px;padding:4px 20px}
+  .acc__q{padding:18px 34px 16px 0;font-size:14px;line-height:17px}
+  .acc__q i{right:4px}
+  .acc__a>p{padding:0;font-size:12px}
+  .acc__a>p br{display:none}
+  .btn-arrow--ask{display:flex;width:100%;margin-top:20px;height:48px}
+  .btn-arrow--ask .btn-arrow__label{width:auto;flex:1;font-size:18px}
+  .btn-arrow--ask .btn-arrow__icon{display:none}
+
+  /* роли */
+  .roles__grid{margin-top:30px;gap:16px}
+  .role{padding:16px}
+  .roles{--role-h:215px}
+  .role__cap{left:10px;bottom:14px}
+  .role__cap b{font-size:22px;line-height:22px}
+  .role__cap span{margin-top:6px;font-size:14px;line-height:17px}
+  .role__btns{flex-direction:column;gap:8px;margin-top:14px}
+  .role__btns .btn{width:100%!important;flex:none;height:48px;font-size:18px}
+  .role__btns .btn--line{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .roles__all{height:48px;margin-top:24px;font-size:18px}
+
+  /* форма */
+  .apply .sec-sub{font-size:12px;line-height:15px}
+  .apply .sec-sub br{display:none}
+  .apply__form{margin:30px 0 0;padding:30px 20px 40px}
+  .apply__grid{row-gap:16px}
+  .apply__btn{width:100%;height:48px;font-size:18px}
+  .apply__policy br{display:none}
+
+  /* подвал: всё по центру, навигация перед ИП */
+  .footer{padding:72px 0 30px;text-align:center}
+  .footer__top{padding:0 0 40px;height:auto}
+  .footer__label{font-size:20px}
+  .footer__phone{margin-top:6px;font-size:48px;line-height:48px}
+  .footer__mail{margin-top:20px;font-size:24px;line-height:24px}
+  .footer__soc{justify-content:center;gap:10px;margin-top:20px}
+  .footer__soc svg{width:50px;height:50px}
+  .footer__mid{display:flex;flex-direction:column-reverse;gap:40px;padding:40px 0 30px;border-top:0}
+  .footer__nav{width:auto;align-items:center}
+  .footer__nav a{font-size:14px;margin-bottom:10px}
+  .footer__cap{font-size:14px;margin-bottom:16px}
+  .footer__org p:not(.footer__cap){font-size:12px;line-height:15px}
+  .footer__links{flex-direction:column;align-items:center;gap:16px;padding:20px 0;border:0;font-size:12px}
+  .footer__disc{margin-top:20px}
+  .footer__disc br{display:none}
+
+  /* порядок блоков на страницах водителей: после «Требований» — «Подготовка» */
+  .page-driver main{display:flex;flex-direction:column}
+  .page-driver main>.card-sec,.page-driver main>.card-sec~*{order:1}
+  .page-driver main>.train{order:0}
+
+  /* модалки */
+  .modal{padding:12px}
+  .modal__box--form{padding:45px 20px 30px}
+  .modal__sub br,.modal__text br,.modal__lead br,.mform__policy br{display:none}
+}
+
+/* ============ MOBILE: главная ============ */
+@media (max-width:767px){
+  /* hero */
+  .hero{height:auto;overflow:hidden}
+  .hero__in{display:flex;flex-direction:column;padding:0 20px 0}
+  .hero__text{padding-top:6px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .hero__tag{font-size:11px;line-height:13px;max-width:240px}
+  .hero .h1{font-size:30px;line-height:30px;margin-top:4px}
+  .hero .h1 br{display:none}
+  .hero .h1 .hl{padding-top:5px;background-size:100% calc(100% - 3px)}
+  .hero .btn-arrow{margin-top:32px;width:100%;height:56px}
+  .hero .btn-arrow__label{flex:1;width:auto}
+  .hero .btn-arrow__icon{width:56px}
+  .hero__note{margin:12px 0 0;font-size:12px;line-height:15px;text-align:left;align-self:flex-start}
+  .hero__img{position:relative;left:auto;right:auto;top:auto;opacity:1;width:calc(100% + 40px);max-width:none;margin:16px -20px 0 -10px;height:auto}
+  .hero__cards{position:relative;z-index:3;top:auto;margin:-210px 0 0;width:100%;display:flex;flex-direction:column;gap:6px;padding-bottom:30px}
+  .hcard{padding:12px 13px 11px;min-height:0!important}
+  .hcard b{font-size:24px;line-height:24px}
+  .hcard span{margin-top:4px;font-size:12px;line-height:15px}
+  .hcard span br{display:none}
+  .hcard--line{background:#fff}
+  .hcard--line b{color:var(--dark)}
+  .hcard--yellow b br{display:none}
+
+  /* полоса «Уже 2639…» и CTA */
+  .band__in,.cta__in{align-items:center;text-align:center;padding:30px 20px 34px;gap:22px}
+  .band__title{font-size:30px;line-height:30px}
+  .band__btn,.cta__btn{width:100%;max-width:none;height:48px;font-size:18px}
+  .cta::before{display:none}
+  .cta{background:var(--dark)}
+  .cta__title{font-size:30px;line-height:30px}
+  .cta__sub{margin-top:12px;font-size:14px;line-height:17px}
+  .cta__sub br{display:none}
+
+  /* цены на главной: слева текст, справа «Подробнее» */
+  body:not(.page-driver) .prow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;text-align:left;padding:18px 0 14px}
+  body:not(.page-driver) .prow a{margin:0;flex:none;font-size:14px;font-weight:600}
+  body:not(.page-driver) .prow span{margin-top:8px}
+  .page-driver .prow{display:block}
+
+  /* требования: серый блок */
+  .req__sub{width:auto;margin-top:24px;text-align:center;font-size:14px;line-height:17px}
+  .req__no{flex-direction:column;height:auto;margin-top:40px;padding:24px 16px 26px;gap:0}
+  .req__no b{width:auto;font-size:16px;line-height:19px}
+  .req__no b br{display:none}
+  .req__no p,.req__no p:nth-of-type(1){width:auto;margin:20px 0 0;flex-direction:column;gap:8px;font-size:12px;line-height:15px}
+  .req__no svg{width:12px;height:12px;margin:0}
+
+  /* квиз */
+  .quiz__in{height:auto;padding-bottom:150px}
+  .quiz__left{padding:40px 0 0}
+  .quiz .h2{text-align:left}
+  .quiz .h2 br{display:none}
+  .quiz__sub{margin-top:16px;font-size:14px;line-height:17px}
+  .quiz__card{margin-top:30px;height:225px;padding:36px 23px 0}
+  .quiz__nav{right:23px;bottom:28px}
+  .quiz__stripes{left:20px;width:calc(100% - 40px);max-width:320px;height:90px}
+
+  /* о клубе */
+  .about__top{gap:0}
+  .about__lead{margin-top:24px;text-align:center;font-size:14px;line-height:17px}
+  .about__grid{display:block;margin-top:24px}
+  .about__photo{width:100%;height:auto;overflow:visible;margin-bottom:24px}
+  .about__photo img{position:static;display:block;width:100%;height:355px;object-fit:cover}
+  .about__photo::after{display:none}
+  .about__photo b{position:static;display:block;margin-top:20px;color:var(--dark);font-size:18px;line-height:22px}
+  .about__photo b br{display:none}
+  .about__cell,.about__cell:first-of-type{display:grid;grid-template-columns:auto 1fr;column-gap:6px;border:0;padding:0 0 22px;min-height:0}
+  .about__cell b{grid-column:2;grid-row:1;font-size:16px;line-height:19px}
+  .about__cell b br{display:none}
+  .about__cell i{position:static;grid-column:1;grid-row:1;align-self:center;font-size:10px}
+  .about__cell p{grid-column:1/3;margin-top:8px;font-size:12px;line-height:15px}
+  .about__stats{flex-direction:column;gap:24px;margin-top:10px}
+  .stat,.stat--yellow{flex:none;display:block;height:auto;padding:28px 20px 30px!important}
+  .stat b,.stat--yellow b{display:block;width:auto!important;font-size:48px;line-height:48px;padding:0}
+  .stat p{margin-top:22px;font-size:14px;line-height:17px;font-weight:400}
+  .stat p br{display:none}
+
+  /* статьи */
+  .articles__card{background:none;padding:0}
+  .articles__head{height:auto;padding:0;border:0}
+  .articles__head .h2{text-align:left}
+  .articles__head a{font-size:14px}
+  .articles__grid{margin-top:24px;gap:24px}
+  .art{position:relative;height:260px;background:#d9d9d9;padding:0 16px 22px;justify-content:flex-end}
+  .art__img{position:absolute;inset:0;height:auto}
+  .art b,.art time{position:relative}
+  .art b{min-height:0;font-size:16px;line-height:19px}
 }

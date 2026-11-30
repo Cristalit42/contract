@@ -8,8 +8,10 @@
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
-  $('.burger').addEventListener('click', () => header.classList.toggle('is-menu'));
-  $$('.nav a').forEach(a => a.addEventListener('click', () => header.classList.remove('is-menu')));
+  const setMenu = on => { header.classList.toggle('is-menu', on); document.body.classList.toggle('is-menu-open', on); };
+  $('.burger').addEventListener('click', () => setMenu(!header.classList.contains('is-menu')));
+  $$('.nav a, .mmenu a, .mmenu button').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  $('.mmenu').addEventListener('click', e => { if (e.target.classList.contains('mmenu')) setMenu(false); });
 
   /* ---------- phone mask ---------- */
   const formatPhone = v => {
@@ -43,7 +45,7 @@
 
   /* ---------- modals ---------- */
   let openModal = null;
-  const findModal = id => document.getElementById(id) || $(`.modal[data-id="${id}"]`);
+  const findModal = id => $(`.modal[data-id="${id}"]`) || $(`.modal#${id}`);
   const open = id => {
     const m = findModal(id);
     if (!m) return;
@@ -142,6 +144,28 @@
       $$(`[data-pane^="${group}:"]`).forEach(p => p.classList.toggle('is-active', p.dataset.pane === `${group}:${btn.dataset.tab}`));
     }));
   });
+
+  /* ---------- gear slider (mobile) ---------- */
+  const gear = $('.gear__list');
+  if (gear) {
+    const dots = document.createElement('div');
+    dots.className = 'gear__dots';
+    const items = $$('li', gear);
+    items.forEach((li, i) => {
+      const d = document.createElement('button');
+      d.setAttribute('aria-label', 'Слайд ' + (i + 1));
+      d.addEventListener('click', () => gear.scrollTo({ left: li.offsetLeft - gear.offsetLeft - 20, behavior: 'smooth' }));
+      dots.appendChild(d);
+    });
+    gear.after(dots);
+    const upd = () => {
+      const w = items[0].offsetWidth + 12;
+      const i = Math.min(items.length - 1, Math.round(gear.scrollLeft / w));
+      [...dots.children].forEach((d, k) => d.classList.toggle('is-active', k === i));
+    };
+    gear.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
 
   /* ---------- accordion ---------- */
   $$('.acc__q').forEach(q => q.addEventListener('click', () => {
